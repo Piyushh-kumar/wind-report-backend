@@ -174,7 +174,7 @@ def process_wind_assessment(email: str, location_str: str):
         }
 
         payload = {
-            "from": "Maini Renewables <onboarding@resend.dev>",
+            "from": "Maini Renewables <reports@mainirenewables.com>",
             "to": [email],
             "subject": "Your Upgraded Wind Assessment & VAWT Suitability Report",
             "html": "<p>Hello,</p><p>Thank you for requesting an enhanced wind site assessment with Maini Renewables. Please find your detailed multi-height wind velocity profile and vector chart report attached.</p><p>Best regards,<br><strong>Maini Renewables Engineering Team</strong></p>",
@@ -189,10 +189,11 @@ def process_wind_assessment(email: str, location_str: str):
         res = requests.post("https://api.resend.com/emails", json=payload, headers=headers)
         if res.status_code != 200:
             print(f"Resend API Error: {res.text}")
-        else:
-            print("Email successfully dispatched via Resend API.")
+            raise RuntimeError(f"Email failed: {res.text}")
+        print("Email successfully dispatched via Resend API.")
 
     except Exception as email_err:
         print(f"Failed to send email: {email_err}")
+        raise
 
     return pdf_path
